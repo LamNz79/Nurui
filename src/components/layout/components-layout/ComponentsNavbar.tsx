@@ -1,6 +1,7 @@
 "use client";
 import RoundedButton from "@/components/common/RoundedButton";
 import ThemeSwitcher from "@/components/common/ThemeSwitcher";
+import DashboardSearch from "@/components/ui/DashboardSearch";
 import VaulDrawer from "@/components/ui/drawer/VaulDrawer";
 import { useAppContext } from "@/context/AppContext";
 import React, { useEffect, useState } from "react";
@@ -22,16 +23,16 @@ const ComponentsNavbar = () => {
 
     fetchStars();
   }, []);
+
   return (
     <div
-      className={`fixed top-0 xl:right-0 z-50 ${
-        sideBar
-          ? "w-full xl:w-[calc(100%-18rem)]"
-          : "w-full xl:w-[calc(100vw-5rem)]"
-      }`}
+      className={`fixed top-0 xl:right-0 z-50 ${sideBar
+        ? "w-full xl:w-[calc(100%-18rem)]"
+        : "w-full xl:w-[calc(100vw-5rem)]"
+        }`}
     >
       <nav className="w-full h-16 py-2 px-5 flex items-center justify-between border-b border-[var(--primary-color)] dark:border-[var(--primary-color-1)] border-dashed bg-[var(--background-color)] lg:bg-transparent lg:backdrop-blur-md lg:overflow-hidden">
-        <>
+        <div className="flex items-center gap-4">
           {sideBar ? (
             <GoSidebarExpand
               className="text-2xl cursor-pointer hidden xl:block"
@@ -43,7 +44,13 @@ const ComponentsNavbar = () => {
               onClick={() => setSideBar(true)}
             />
           )}
-        </>
+
+          {/* Search input positioned next to sidebar toggle */}
+          <div className="hidden md:block">
+            <DashboardSearch />
+          </div>
+        </div>
+
         <VaulDrawer />
         <div className="flex items-center md:gap-3.5">
           <RoundedButton
